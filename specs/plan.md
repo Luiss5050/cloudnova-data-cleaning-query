@@ -27,7 +27,7 @@ the next one starts. AC numbers refer to the spec's acceptance criteria.
 
 ## 3. Define the business measures
 
-- Build named database views for recognized revenue, refunds, pending and failed
+- Build named database views and table macros (for those that take rates) for recognized revenue, refunds, pending and failed
   exposure, active subscriptions and MRR, churn and CSAT.
 - Make conversion rates a parameter with defaults of 1.08 and 1.27.
 - Test each view on made-up rows with known answers.

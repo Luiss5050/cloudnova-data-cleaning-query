@@ -42,6 +42,24 @@ def test_nothing_is_unknown(loaded):
     assert report.unknown_values == []
 
 
+@pytest.mark.parametrize(
+    "source",
+    [
+        "invoices_usd()",
+        "recognized_revenue()",
+        "refunds()",
+        "pending_and_failed()",
+        "customer_revenue()",
+        "accounts",
+        "active_subscriptions",
+        "customer_csat",
+    ],
+)
+def test_every_measure_runs(loaded, source):
+    connection, _, _ = loaded
+    assert connection.execute(f"SELECT count(*) FROM {source}").fetchone()[0] > 0
+
+
 def test_source_file_is_unchanged(loaded):
     _, _, before = loaded
     assert hashlib.sha256(SAMPLE.read_bytes()).hexdigest() == before

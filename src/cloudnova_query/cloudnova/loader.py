@@ -10,6 +10,7 @@ from pathlib import Path
 import duckdb
 
 from cloudnova_query.cloudnova import cleaning
+from cloudnova_query.cloudnova.measures import define_measures
 
 # Highest first: the most final status wins.
 STATUS_PRECEDENCE = ("refunded", "void", "paid", "failed", "pending")
@@ -194,4 +195,6 @@ def store(invoices: list[dict]) -> duckdb.DuckDBPyConnection:
 
 def load(path: Path) -> tuple[duckdb.DuckDBPyConnection, LoadReport]:
     invoices, report = clean_rows(read_rows(path))
-    return store(invoices), report
+    connection = store(invoices)
+    define_measures(connection)
+    return connection, report
