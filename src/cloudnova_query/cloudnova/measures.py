@@ -79,7 +79,7 @@ DEFINITIONS = (
     )
     SELECT paid.customer_name, paid.account_id, paid.plan, paid.region, paid.industry,
            paid.seats, paid.discount_pct, paid.invoice_id, paid.invoice_date,
-           paid.is_future_dated,
+           paid.is_future_dated, paid.status_conflict,
            CAST(price.price_usd_per_seat_month * paid.seats
                 * (100 - paid.discount_pct) / 100.0 AS DECIMAL(18, 2)) AS mrr_usd
     FROM latest_paid AS paid
@@ -103,7 +103,9 @@ DEFINITIONS = (
     SELECT revenue.customer_name,
            sum(revenue.amount_usd) AS revenue_usd,
            count(*) AS invoice_count,
-           any_value(csat.csat_score) AS csat_score
+           any_value(csat.csat_score) AS csat_score,
+           count(*) FILTER (WHERE revenue.status_conflict) AS disputed_count,
+           count(*) FILTER (WHERE revenue.is_future_dated) AS future_dated_count
     FROM recognized_revenue(eur_rate := eur_rate, gbp_rate := gbp_rate) AS revenue
     LEFT JOIN customer_csat AS csat USING (customer_name)
     GROUP BY revenue.customer_name

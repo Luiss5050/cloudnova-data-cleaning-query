@@ -4,8 +4,8 @@ A project for cleaning and querying CloudNova data.
 
 ## Status
 
-Data loading, cleaning and the business measures work. The app does not answer
-questions yet. Requirements are written in
+Data loading, cleaning, the business measures and question answering are built.
+There is no chat to use them from yet, and they haven't been run against Claude. Requirements are written in
 [`specs/spec.md`](specs/spec.md); it will be built in Python with DuckDB.
 
 ## Layout
@@ -169,5 +169,10 @@ Settings are read from environment variables:
 | --- | --- |
 | `CLOUDNOVA_DATA_FILE` | `data/cloudnova_invoices.csv` |
 | `CLOUDNOVA_MODEL` | `claude-opus-5-5` |
+| `CLOUDNOVA_LOG_FILE` | `logs/requests.jsonl` |
+
+Every request sent to the model is written to the log file, which isn't
+committed. If a request is declined by the model's safety checks, Anthropic may
+retry it on another Claude model.
 
 The chat itself is not built yet; see [`specs/plan.md`](specs/plan.md).

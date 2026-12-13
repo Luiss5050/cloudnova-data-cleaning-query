@@ -24,6 +24,9 @@ obj/
 __pycache__/
 *.py[cod]
 
+# Logs of requests sent to the model (they contain what users typed)
+logs/
+
 # Local data files (not for the repo)
 data/
 
