@@ -4,14 +4,16 @@ A project for cleaning and querying CloudNova data.
 
 ## Status
 
-Initial setup. There is no application code yet. Requirements are written in
+Project skeleton only: the app does not answer questions yet. Requirements are written in
 [`specs/spec.md`](specs/spec.md); it will be built in Python with DuckDB.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `specs/` | Project specifications |
+| `specs/` | Specification and build plan |
+| `src/cloudnova_query/` | Application code: CloudNova rules, question answering, chat |
+| `tests/` | Automated tests, using made-up data only |
 | `.gitignore` | Keeps secrets, local settings, dependencies and build output out of git |
 
 ## Data
@@ -136,4 +138,34 @@ The full requirements and acceptance criteria are in
 
 ## Getting started
 
-Setup and usage instructions will be added once the app is built.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) installed.
+On Windows: `winget install astral-sh.uv`.
+
+`uv sync` installs everything else into a `.venv` folder in the project,
+including Python 3.13 if you don't have it:
+
+| Dependency | Used for |
+| --- | --- |
+| `duckdb` | Storing the cleaned data and running SQL queries |
+| `anthropic` | Calling the Claude model |
+| `pytest` (development only) | Running the tests |
+
+DuckDB is a Python package that runs inside the app, so there is no separate
+database or server to install. Exact versions are locked in `uv.lock`.
+
+Answering questions will also need Claude API access (`ant auth login` or an
+`ANTHROPIC_API_KEY` environment variable). Installing and testing don't.
+
+```sh
+uv sync          # install
+uv run pytest    # run the tests
+```
+
+Settings are read from environment variables:
+
+| Variable | Default |
+| --- | --- |
+| `CLOUDNOVA_DATA_FILE` | `data/cloudnova_invoices.csv` |
+| `CLOUDNOVA_MODEL` | `claude-opus-5-5` |
+
+The chat itself is not built yet; see [`specs/plan.md`](specs/plan.md).

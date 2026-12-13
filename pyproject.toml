@@ -1,0 +1,22 @@
+[project]
+name = "cloudnova-query"
+version = "0.1.0"
+description = "Command-line chat that answers questions about the CloudNova invoice ledger"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.20.0",
+    "duckdb>=2.0.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
