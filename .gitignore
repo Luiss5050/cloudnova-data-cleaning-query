@@ -1,0 +1,28 @@
+# Environment files (secrets)
+.env
+.env.*
+*.env
+!.env.example
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+
+# Build output
+dist/
+build/
+out/
+target/
+bin/
+obj/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# Local data files (not for the repo)
+data/
