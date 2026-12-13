@@ -27,6 +27,10 @@ __pycache__/
 # Logs of requests sent to the model (they contain what users typed)
 logs/
 
+# Saved databases (they contain customer data)
+*.duckdb
+*.duckdb.*
+
 # Local data files (not for the repo)
 data/
 

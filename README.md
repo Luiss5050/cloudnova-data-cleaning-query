@@ -5,7 +5,8 @@ A project for cleaning and querying CloudNova data.
 ## Status
 
 Data loading, cleaning, the business measures and question answering are built.
-There is no chat to use them from yet, and they haven't been run against Claude. Requirements are written in
+The command-line chat is built, but hasn't been run against Claude yet, so the
+answers haven't been accepted. Requirements are written in
 [`specs/spec.md`](specs/spec.md); it will be built in Python with DuckDB.
 
 ## Layout
@@ -161,6 +162,7 @@ Answering questions will also need Claude API access (`ant auth login` or an
 ```sh
 uv sync          # install
 uv run pytest    # run the tests
+uv run cloudnova-chat    # start the chat, from the project folder
 ```
 
 Settings are read from environment variables:
@@ -175,4 +177,23 @@ Every request sent to the model is written to the log file, which isn't
 committed. If a request is declined by the model's safety checks, Anthropic may
 retry it on another Claude model.
 
-The chat itself is not built yet; see [`specs/plan.md`](specs/plan.md).
+In the chat, type a question, follow up as needed, and type `exit` to leave.
+Each answer shows the result, how it was worked out, any caveats and the SQL
+query used.
+
+### Running a returned query yourself
+
+```sh
+uv run cloudnova-chat --save-db
+```
+
+This saves the cleaned data and business measures to
+`data/cloudnova_clean.duckdb` (beside the data file), without calling Claude.
+The file contains customer data and isn't committed. Run it again after the CSV
+changes. To run a query against it, replace the SQL below:
+
+```sh
+uv run python -c "import duckdb; print(duckdb.connect('data/cloudnova_clean.duckdb', read_only=True).sql('SELECT count(*) FROM invoices').fetchall())"
+```
+
+The DuckDB command-line tool can open the file too.

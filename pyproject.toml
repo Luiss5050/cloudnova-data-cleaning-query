@@ -9,6 +9,9 @@ dependencies = [
     "duckdb>=2.0.1",
 ]
 
+[project.scripts]
+cloudnova-chat = "cloudnova_query.chat.main:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

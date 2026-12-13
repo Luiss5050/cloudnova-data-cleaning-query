@@ -178,9 +178,9 @@ def _precedence(record: dict) -> int:
     return STATUS_PRECEDENCE.index(status) if status else len(STATUS_PRECEDENCE)
 
 
-def store(invoices: list[dict]) -> duckdb.DuckDBPyConnection:
-    """Put the cleaned invoices in an in-memory `invoices` table."""
-    connection = duckdb.connect()
+def store(invoices: list[dict], database: str = ":memory:") -> duckdb.DuckDBPyConnection:
+    """Put the cleaned invoices in an `invoices` table, in memory unless told otherwise."""
+    connection = duckdb.connect(database)
     columns = ", ".join(f"{name} {kind}" for name, kind in TABLE_COLUMNS.items())
     connection.execute(f"CREATE TABLE invoices ({columns})")
     one_row = f"({', '.join('?' * len(TABLE_COLUMNS))})"
@@ -198,3 +198,24 @@ def load(path: Path) -> tuple[duckdb.DuckDBPyConnection, LoadReport]:
     connection = store(invoices)
     define_measures(connection)
     return connection, report
+
+
+def save(path: Path, target: Path) -> LoadReport:
+    """Write the cleaned data and the measures to a database file (spec AC14a).
+
+    The file holds customer data, so keep it out of the repository.
+    """
+    invoices, report = clean_rows(read_rows(path))
+    # Built beside the target, so that a failure leaves any earlier copy intact.
+    partial = target.with_name(target.name + ".partial")
+    try:
+        partial.unlink(missing_ok=True)
+        connection = store(invoices, str(partial))
+        try:
+            define_measures(connection)
+        finally:
+            connection.close()
+        partial.replace(target)
+    except (OSError, duckdb.Error) as error:
+        raise DataFileError(f"Can't save {target}: {error}") from error
+    return report
