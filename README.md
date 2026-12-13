@@ -18,6 +18,23 @@ Requirements are in [`specs/spec.md`](specs/spec.md).
 | `tests/` | Automated tests; test rows are made up, and checks on the real file are skipped without it |
 | `.gitignore` | Keeps secrets, local settings, dependencies and build output out of git |
 
+## Evals
+
+`evals/` holds a small set of cases, seeded from the stakeholder questions in the
+business briefing, plus one that should be declined and one that should get a
+clarifying question.
+
+```sh
+uv run python evals/run.py               # all cases; billed to your Claude account
+uv run python evals/run.py --repeat 3    # several runs, to spot inconsistency
+```
+
+Each case prints PASS or FAIL with the reason, and the command exits with 1 if
+any fail. Expected figures are calculated from your data file at run time by the
+reference script. Cases are listed in `evals/cases.json`, and the pass rules are
+in `evals/graders.py`. The top-accounts case checks names, order and revenue, not
+the CSAT flag.
+
 ## Data
 
 The source files live in `data/`, which is deliberately not committed:

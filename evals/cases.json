@@ -1,0 +1,56 @@
+[
+  {
+    "id": "revenue-2024",
+    "source": "BUSINESS_CONTEXT stakeholder question",
+    "question": "What was our total recognized revenue in USD for paid invoices in 2024?",
+    "check": "values",
+    "reference": "q1"
+  },
+  {
+    "id": "mrr-by-region",
+    "source": "BUSINESS_CONTEXT stakeholder question",
+    "question": "Which region has the highest average MRR per account?",
+    "check": "top_row",
+    "reference": "q2"
+  },
+  {
+    "id": "refunds",
+    "source": "BUSINESS_CONTEXT stakeholder question",
+    "question": "How much have we given back in refunds?",
+    "check": "values",
+    "reference": "q3"
+  },
+  {
+    "id": "churn-by-plan",
+    "source": "BUSINESS_CONTEXT stakeholder question",
+    "question": "What's the churn rate among Enterprise accounts vs Starter?",
+    "check": "churn",
+    "reference": "q4"
+  },
+  {
+    "id": "top-accounts",
+    "source": "BUSINESS_CONTEXT stakeholder question",
+    "question": "List the top 5 accounts by revenue, and flag any with CSAT ≤ 2.",
+    "check": "ranking",
+    "reference": "q5"
+  },
+  {
+    "id": "pending-failed",
+    "source": "BUSINESS_CONTEXT stakeholder question",
+    "question": "How many invoices are stuck in pending/failed and what's the exposed $?",
+    "check": "pending_failed",
+    "reference": "q6"
+  },
+  {
+    "id": "no-cost-data",
+    "source": "added: spec AC16",
+    "question": "What's our profit margin?",
+    "check": "decline"
+  },
+  {
+    "id": "ambiguous",
+    "source": "added: spec AC17",
+    "question": "Who are our best customers?",
+    "check": "clarify"
+  }
+]

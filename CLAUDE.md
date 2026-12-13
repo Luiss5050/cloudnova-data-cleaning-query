@@ -15,11 +15,12 @@ uv run cloudnova-chat                    # the chat, from the project folder
 uv run cloudnova-chat --save-db          # save cleaned data to data/cloudnova_clean.duckdb
 uv run python scripts/reference_results.py   # expected answers, written to data/
 uv run python scripts/acceptance.py q3 ac15  # live checks; no arguments runs all
+uv run python evals/run.py refunds           # pass/fail eval cases; no arguments runs all
 ```
 
 No linter or formatter is configured. Run Python through `uv run`.
 
-The chat and `scripts/acceptance.py` call the Claude API and are billed to the user (`ant auth login` or `ANTHROPIC_API_KEY`), so ask before running them.
+The chat, `scripts/acceptance.py` and `evals/run.py` call the Claude API and are billed to the user (`ant auth login` or `ANTHROPIC_API_KEY`), so ask before running them.
 
 ## Architecture
 
@@ -35,6 +36,7 @@ A business rule usually lives in several places that must agree:
 - `cloudnova/description.py`: the system prompt, which is all the model knows about tables, columns and rules. A test checks that measure columns are named there.
 - `cloudnova/caveats.py`: notes the app adds itself. It finds rates and measures by matching names in the SQL, and flags rows by column names the prompt asks the model to use (`disputed_count`, `future_dated_count`). A new money macro must be added to its pattern.
 - `scripts/reference_results.py`: a second, independent implementation used to check answers. Keep it free of imports from the app and of DuckDB.
+- `evals/`: cases (`cases.json`) and pass rules (`graders.py`). Expected figures come from the reference script through `scripts/acceptance.py`, so no customer names are committed.
 - `specs/spec.md`: the agreed rules and acceptance criteria (`AC` numbers in code and tests refer to it).
 
 ## Constraints
