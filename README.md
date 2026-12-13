@@ -12,6 +12,7 @@ Requirements are in [`specs/spec.md`](specs/spec.md).
 
 | Path | Purpose |
 | --- | --- |
+| `docs/` | [Architecture diagram](docs/architecture.md) |
 | `specs/` | Specification and build plan |
 | `src/cloudnova_query/` | Application code: CloudNova rules, question answering, chat |
 | `scripts/` | `reference_results.py`: independent answers to the example questions, written to `data/` |
@@ -149,6 +150,9 @@ The full requirements and acceptance criteria are in
 
 ## Future improvements
 
+- Provide an option to give the app an input file with a new data set, to clean
+  and query instead of the file in `data/`. Today this is only possible for a
+  newer export with the same columns, by setting `CLOUDNOVA_DATA_FILE`.
 - Support data files other than the CloudNova invoice ledger.
 - Ask the data provider to include a stable customer ID, in addition to or
   instead of the customer name.
