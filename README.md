@@ -14,7 +14,8 @@ questions yet. Requirements are written in
 | --- | --- |
 | `specs/` | Specification and build plan |
 | `src/cloudnova_query/` | Application code: CloudNova rules, question answering, chat |
-| `tests/` | Automated tests, using made-up data only |
+| `scripts/` | `reference_results.py`: independent answers to the example questions, written to `data/` |
+| `tests/` | Automated tests; test rows are made up, and checks on the real file are skipped without it |
 | `.gitignore` | Keeps secrets, local settings, dependencies and build output out of git |
 
 ## Data
