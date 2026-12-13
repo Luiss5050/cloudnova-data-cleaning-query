@@ -23,6 +23,7 @@ They need a plain answer and a short explanation of how it was worked out.
 | Status | `paid`, `complete`, `completed`, `success` → paid. `pending`, `in_review`, `awaiting` → pending. `failed`, `declined`, `error` → failed. `refunded`, `refund`, `charged_back` → refunded. `void`, `cancelled`, `canceled` → void. Ignore case |
 | Billing cycle | `monthly` → monthly. `annual`, `annually`, `yearly` → annual |
 | Churned | `true`, `yes`, `1`, `y` → yes. `false`, `no`, `0`, `n` → no. Ignore case |
+| Payment method | Ignore case. `credit_card`, `Credit Card` → credit_card. `ACH` → ach. `wire`, `Wire Transfer` → wire. `invoice` → invoice |
 | Amount | Remove currency symbols, codes and thousands separators. Keep the sign |
 | Dates | `YYYY-MM-DD` and `YYYY/MM/DD`; `Mon D YYYY`; slashes are `MM/DD/YYYY`; dashes are `DD-MM-YYYY` |
 | Customer name | Trim, collapse repeated spaces, ignore case. Different suffixes are different customers |

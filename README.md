@@ -4,7 +4,7 @@ A project for cleaning and querying CloudNova data.
 
 ## Status
 
-Project skeleton only: the app does not answer questions yet. Requirements are written in
+Data loading and cleaning work. The app does not answer questions yet. Requirements are written in
 [`specs/spec.md`](specs/spec.md); it will be built in Python with DuckDB.
 
 ## Layout
