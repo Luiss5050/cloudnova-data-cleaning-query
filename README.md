@@ -4,10 +4,9 @@ A project for cleaning and querying CloudNova data.
 
 ## Status
 
-Data loading, cleaning, the business measures and question answering are built.
-The command-line chat is built, but hasn't been run against Claude yet, so the
-answers haven't been accepted. Requirements are written in
-[`specs/spec.md`](specs/spec.md); it will be built in Python with DuckDB.
+The first version is built and passes its acceptance criteria; see
+[`specs/acceptance.md`](specs/acceptance.md) for results and their limits.
+Requirements are in [`specs/spec.md`](specs/spec.md).
 
 ## Layout
 
@@ -128,7 +127,6 @@ The full requirements and acceptance criteria are in
 
 ## To do
 
-- Calculate the reference results for the acceptance tests.
 - Have the currency conversion rule in the briefing reviewed.
 - Check the invoices dated in the future with the data provider.
 
